@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ia-agent-deployment
+  labels:
+    app: ia-agent
+spec:
+  replicas: 2 # Mantiene dos copias (pods) de tu agente para alta disponibilidad
+  selector:
+    matchLabels:
+      app: ia-agent
+  template:
+    metadata:
+      labels:
+        app: ia-agent
+    spec:
+      containers:
+      - name: ia-agent-container
+        image: fermoya222/ia-agent:latest 
+        ports:
+        - containerPort: 8000 # Puerto interno donde corre FastAPI
+        resources:
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        env:
+        - name: MODEL_VERSION
+          value: "1.0"
+        # Aquí iría el volumen si tuvieras datos persistentes o ConfigMap/Secret.

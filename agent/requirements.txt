@@ -1,0 +1,3 @@
+fastapi
+uvicorn
+numpy # Agregamos numpy aquí para el contenedor

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ia-agent-service
+spec:
+  # LoadBalancer es ideal para k3d/Docker, ya que usa el balanceador de carga de k3s
+  type: LoadBalancer 
+  selector:
+    app: ia-agent
+  ports:
+    - protocol: TCP
+      port: 80 # Puerto del clúster al que apunta el LoadBalancer de k3d
+      targetPort: 8000 # Puerto interno del contenedor (FastAPI)
+      # k3d ya mapeó este puerto 80 al 8080 de tu PC con el comando anterior.
